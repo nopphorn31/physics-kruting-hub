@@ -272,8 +272,8 @@
             </div>
             <form id="login-form" onsubmit="loginAdmin(event)">
                 <div class="mb-4">
-                    <label class="block text-xs text-[#ffd700] mb-1 uppercase tracking-wider">Admin Email</label>
-                    <input type="email" id="login-email" required placeholder="admin@email.com"
+                    <label class="block text-xs text-[#ffd700] mb-1 uppercase tracking-wider">Admin Username</label>
+                    <input type="text" id="login-email" required placeholder="Username"
                         class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 rounded focus:border-[#00f3ff] focus:outline-none transition-all">
                 </div>
                 <div class="mb-6">
@@ -312,6 +312,12 @@
                         <option value="My Work">บทที่ 16 ความร้อนและแก๊ส</option>
                         <option value="Dev Zone">บทที่ 17 ของแข็งและของไหล</option>
                     </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-xs text-[#00f3ff] mb-1 uppercase tracking-wider">Order (ลำดับการแสดงผล)</label>
+                    <input type="number" id="web-order" placeholder="Ex. 1" min="0"
+                        class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 rounded focus:border-[#ff00ff] focus:outline-none focus:shadow-[0_0_10px_rgba(255,0,255,0.3)] transition-all">
                 </div>
 
                 <div class="mb-4">
@@ -421,6 +427,11 @@
                     });
 
                     links.sort((a, b) => {
+                        const orderA = a.order !== undefined ? Number(a.order) : 999999;
+                        const orderB = b.order !== undefined ? Number(b.order) : 999999;
+                        if (orderA !== orderB) {
+                            return orderA - orderB;
+                        }
                         const timeA = a.createdAt ? a.createdAt.toMillis() : 0;
                         const timeB = b.createdAt ? b.createdAt.toMillis() : 0;
                         return timeB - timeA;
@@ -482,8 +493,22 @@
 
                         let adminActionsHtml = '';
                         if (isAdminLoggedIn) {
+                            const linkIndex = catLinks.findIndex(l => l.id === link.id);
+                            const isFirst = linkIndex === 0;
+                            const isLast = linkIndex === catLinks.length - 1;
+
                             adminActionsHtml = `
-                                <div class="absolute right-3 bottom-3 flex gap-2 z-30">
+                                <div class="absolute right-3 bottom-3 flex gap-1.5 z-30">
+                                    ${!isFirst ? `
+                                        <button onclick="event.preventDefault(); event.stopPropagation(); moveLink('${link.id}', 'up')" class="bg-blue-500/20 border border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-black w-7 h-7 rounded flex items-center justify-center transition-all" title="ย้ายขึ้น (ก่อนหน้า)">
+                                            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                                        </button>
+                                    ` : ''}
+                                    ${!isLast ? `
+                                        <button onclick="event.preventDefault(); event.stopPropagation(); moveLink('${link.id}', 'down')" class="bg-blue-500/20 border border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-black w-7 h-7 rounded flex items-center justify-center transition-all" title="ย้ายลง (ถัดไป)">
+                                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                        </button>
+                                    ` : ''}
                                     <button onclick="event.preventDefault(); event.stopPropagation(); openEditModal('${link.id}')" class="bg-yellow-500/20 border border-yellow-500 text-yellow-400 hover:bg-yellow-500 hover:text-black w-7 h-7 rounded flex items-center justify-center transition-all" title="แก้ไข">
                                         <i class="fa-solid fa-pen text-[10px]"></i>
                                     </button>
@@ -528,7 +553,10 @@
         // ฟังก์ชัน Login
         async function loginAdmin(e) {
             e.preventDefault();
-            const email = document.getElementById('login-email').value;
+            let email = document.getElementById('login-email').value.trim();
+            if (email && !email.includes('@')) {
+                email = email + '@hongson.ac.th';
+            }
             const password = document.getElementById('login-password').value;
             const btn = document.getElementById('btn-login');
             const originalText = btn.innerHTML;
@@ -563,18 +591,27 @@
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> PROCESSING...';
             btn.disabled = true;
 
+            const orderInput = document.getElementById('web-order').value;
+            let parsedOrder = orderInput === '' ? null : parseInt(orderInput, 10);
+            if (parsedOrder === null) {
+                const catLinks = currentLinks.filter(l => (l.category || 'My Work') === category);
+                parsedOrder = catLinks.length;
+            }
+
             try {
                 if (id) {
                     await updateDoc(doc(db, "links", id), {
                         name: name,
                         url: url,
-                        category: category
+                        category: category,
+                        order: parsedOrder
                     });
                 } else {
                     await addDoc(collection(db, "links"), {
                         name: name,
                         url: url,
                         category: category,
+                        order: parsedOrder,
                         createdAt: serverTimestamp()
                     });
                 }
@@ -598,6 +635,7 @@
             document.getElementById('web-category').value = link.category || 'My Work';
             document.getElementById('web-name').value = link.name;
             document.getElementById('web-url').value = link.url;
+            document.getElementById('web-order').value = link.order !== undefined ? link.order : '';
 
             document.getElementById('modal-title').innerText = 'EDIT NODE';
             document.getElementById('btn-save').innerHTML = '<i class="fa-solid fa-save mr-2"></i> UPDATE DATA';
@@ -647,6 +685,45 @@
             if (event.target.id === 'login-modal') closeModal('login-modal');
         }
 
+        // ฟังก์ชันเลื่อนตำแหน่งหัวข้อขึ้น/ลง
+        async function moveLink(id, direction) {
+            const link = currentLinks.find(l => l.id === id);
+            if (!link) return;
+
+            const category = link.category || 'My Work';
+            const catLinks = currentLinks.filter(l => (l.category || 'My Work') === category);
+
+            const index = catLinks.findIndex(l => l.id === id);
+            if (index === -1) return;
+
+            let targetIndex = -1;
+            if (direction === 'up' && index > 0) {
+                targetIndex = index - 1;
+            } else if (direction === 'down' && index < catLinks.length - 1) {
+                targetIndex = index + 1;
+            }
+
+            if (targetIndex !== -1) {
+                const otherLink = catLinks[targetIndex];
+                
+                let order1 = link.order !== undefined ? Number(link.order) : index;
+                let order2 = otherLink.order !== undefined ? Number(otherLink.order) : targetIndex;
+
+                if (order1 === order2) {
+                    order1 = index;
+                    order2 = targetIndex;
+                }
+
+                try {
+                    await updateDoc(doc(db, "links", link.id), { order: order2 });
+                    await updateDoc(doc(db, "links", otherLink.id), { order: order1 });
+                } catch (err) {
+                    console.error('Error swapping order:', err);
+                    alert('Failed to update order. Check Firebase permissions.');
+                }
+            }
+        }
+
         // ทำให้ฟังก์ชันใน module ใช้งานใน HTML tags ได้
         window.submitLink = submitLink;
         window.toggleMobileMenu = toggleMobileMenu;
@@ -656,6 +733,7 @@
         window.loginAdmin = loginAdmin;
         window.openEditModal = openEditModal;
         window.deleteLink = deleteLink;
+        window.moveLink = moveLink;
 
         // Register Service Worker for PWA
         if ('serviceWorker' in navigator) {
