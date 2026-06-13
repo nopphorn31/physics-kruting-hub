@@ -192,12 +192,17 @@
                 <h1 class="font-cyber text-xl md:text-3xl font-bold tracking-wider text-white">
                     PHYSICS <span class="text-[#ffd700] glow-text-gold">M.6</span>
                 </h1>
-                <p class="text-[10px] md:text-xs text-gray-400 tracking-[0.2em] uppercase">Hyperlink Gateway System</p>
+                <p class="text-[10px] md:text-xs text-gray-400 tracking-[0.2em] uppercase">Physics KruTing Hub</p>
             </div>
         </div>
 
-        <div class="hidden md:flex gap-3">
-            <button onclick="openAddModal()" class="cyber-btn luxury-btn px-4 py-2 rounded text-sm font-bold">
+        <div class="hidden md:flex gap-3 items-center">
+            <button id="admin-auth-btn" onclick="handleAdminAuthClick()"
+                class="cyber-btn px-4 py-2 rounded text-sm font-bold border-gray-600 text-gray-400 hover:text-white">
+                <i class="fa-solid fa-lock mr-2"></i> ADMIN LOGIN
+            </button>
+            <button id="add-btn" onclick="openAddModal()"
+                class="cyber-btn luxury-btn px-4 py-2 rounded text-sm font-bold hidden">
                 <i class="fa-solid fa-plus mr-2"></i> ADD LINK
             </button>
         </div>
@@ -208,45 +213,15 @@
         </button>
     </header>
 
-    <div class="w-full max-w-6xl px-4 mb-6 z-10">
-        <div
-            class="glass-panel rounded-lg p-3 flex flex-col md:flex-row justify-between items-center gap-4 border border-[#00f3ff]/30">
 
-            <div class="flex items-center gap-3 w-full md:w-auto justify-center md:justify-start">
-                <i class="fa-brands fa-bitcoin text-[#ffd700] text-2xl animate-pulse"></i>
-                <div class="flex flex-col">
-                    <span class="text-[10px] text-gray-400 font-cyber tracking-wider">BTC/THB (BITKUB)</span>
-                    <div id="btc-price"
-                        class="text-xl md:text-2xl font-bold text-white font-cyber glow-text-blue min-w-[150px]">
-                        LOADING...
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-3 w-full md:w-auto justify-center md:justify-end">
-                <div class="flex flex-col items-end w-full">
-                    <div class="tradingview-widget-container" style="height: 50px; width: 250px;">
-                        <div class="tradingview-widget-container__widget"></div>
-                        <script type="text/javascript"
-                            src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
-                                {
-                                    "symbol": "NASDAQ:MSTR",
-                                        "width": "100%",
-                                            "isTransparent": true,
-                                                "colorTheme": "dark",
-                                                    "locale": "en"
-                                }
-                            </script>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
     <div id="mobile-menu" class="w-full bg-[#111] border-b border-[#00f3ff]/30 md:hidden z-10 absolute top-[70px]">
         <div class="p-4 flex flex-col gap-3">
-            <button onclick="openAddModal(); toggleMobileMenu()"
-                class="w-full cyber-btn luxury-btn px-4 py-3 rounded text-sm font-bold flex items-center justify-center">
+            <button id="admin-auth-btn-mobile" onclick="handleAdminAuthClick(); toggleMobileMenu()"
+                class="w-full cyber-btn px-4 py-3 rounded text-sm font-bold flex items-center justify-center border-gray-600 text-gray-400">
+                <i class="fa-solid fa-lock mr-2"></i> ADMIN LOGIN
+            </button>
+            <button id="add-btn-mobile" onclick="openAddModal(); toggleMobileMenu()"
+                class="w-full cyber-btn luxury-btn px-4 py-3 rounded text-sm font-bold flex items-center justify-center hidden">
                 <i class="fa-solid fa-plus mr-2"></i> ADD NEW LINK
             </button>
             <div class="text-center text-[10px] text-gray-500 font-cyber mt-2">
@@ -273,29 +248,60 @@
     </main>
 
     <footer class="w-full p-6 text-center text-gray-600 text-[10px] md:text-xs font-cyber z-10">
-        <p>&copy; 2024 PHYSICS M.6. ALL RIGHTS RESERVED. <span class="text-[#00f3ff]">SYSTEM ONLINE</span></p>
+        <p>&copy; Sinece 2026 PHYSICS M.6 <span class="text-[#00f3ff]"> By Mr. Nopphorn Somboonchai</span></p>
     </footer>
+
+    <div id="login-modal"
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div
+            class="glass-panel w-full max-w-md p-6 md:p-8 rounded-xl relative border border-[#00f3ff]/30 shadow-[0_0_30px_rgba(0,243,255,0.1)]">
+            <div class="flex justify-between items-center mb-6 border-b border-[#00f3ff]/30 pb-2">
+                <h2 class="font-cyber text-xl md:text-2xl text-[#00f3ff] glow-text-blue">ADMIN ACCESS</h2>
+                <button onclick="closeModal('login-modal')" class="text-gray-500 hover:text-white">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="login-form" onsubmit="loginAdmin(event)">
+                <div class="mb-4">
+                    <label class="block text-xs text-[#ffd700] mb-1 uppercase tracking-wider">Admin Email</label>
+                    <input type="email" id="login-email" required placeholder="admin@email.com"
+                        class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 rounded focus:border-[#00f3ff] focus:outline-none transition-all">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-xs text-[#ffd700] mb-1 uppercase tracking-wider">Password</label>
+                    <input type="password" id="login-password" required placeholder="••••••••"
+                        class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 rounded focus:border-[#00f3ff] focus:outline-none transition-all">
+                </div>
+                <button type="submit" id="btn-login"
+                    class="bg-[#00f3ff]/20 border border-[#00f3ff] text-[#00f3ff] px-6 py-3 rounded hover:bg-[#00f3ff] hover:text-black transition-all font-bold tracking-wider w-full">
+                    <i class="fa-solid fa-key mr-2"></i> DECRYPT & ENTER
+                </button>
+            </form>
+        </div>
+    </div>
 
     <div id="add-modal"
         class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div
             class="glass-panel w-full max-w-md p-6 md:p-8 rounded-xl relative border border-[#ff00ff]/30 shadow-[0_0_30px_rgba(255,0,255,0.1)]">
             <div class="flex justify-between items-center mb-6 border-b border-[#ff00ff]/30 pb-2">
-                <h2 class="font-cyber text-xl md:text-2xl text-[#ff00ff]">ADD NEW NODE</h2>
+                <h2 id="modal-title" class="font-cyber text-xl md:text-2xl text-[#ff00ff]">ADD NEW NODE</h2>
                 <button onclick="closeModal('add-modal')" class="text-gray-500 hover:text-white">
                     <i class="fa-solid fa-times text-xl"></i>
                 </button>
             </div>
 
             <form id="add-form" onsubmit="submitLink(event)">
+                <input type="hidden" id="web-id">
+
                 <div class="mb-4">
                     <label class="block text-xs text-[#00f3ff] mb-1 uppercase tracking-wider">Category
                         (หมวดหมู่)</label>
                     <select id="web-category" required
                         class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 rounded focus:border-[#ff00ff] focus:outline-none focus:shadow-[0_0_10px_rgba(255,0,255,0.3)] transition-all appearance-none cursor-pointer">
-                        <option value="School Work">School Work (การเรียน)</option>
-                        <option value="My Work">My Work (งานส่วนตัว)</option>
-                        <option value="Dev Zone">Dev Zone (สำหรับ Developer)</option>
+                        <option value="School Work">บทที่ 15 แม่เหล็กและไฟฟ้า</option>
+                        <option value="My Work">บทที่ 16 ความร้อนและแก๊ส</option>
+                        <option value="Dev Zone">บทที่ 17 ของแข็งและของไหล</option>
                     </select>
                 </div>
 
@@ -322,23 +328,57 @@
         </div>
     </div>
 
-    <script>
-        // Config: Hardcoded API URL
-        const apiUrl = 'https://script.google.com/macros/s/AKfycbx6u7vKWv5gmxoJ4OdhZDb6avzNGesml9-paKA941SbQ2zVIcjCHVrW40ySDjMJPk3j/exec';
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-        // Initialization
-        document.addEventListener('DOMContentLoaded', () => {
-            fetchLinks();
-            fetchBitkubPrice(); // Start fetching prices
+        // *** สำคัญ: นำค่า Config จาก Firebase Console ของคุณมาใส่ตรงนี้ ***
+        const firebaseConfig = {
+            apiKey: "AIzaSyCO7Syi9FqkChnnBkVrP8Q_Sa7gYfKgqxg",
+            authDomain: "physics-learning-webapp.firebaseapp.com",
+            projectId: "physics-learning-webapp",
+            storageBucket: "physics-learning-webapp.firebasestorage.app",
+            messagingSenderId: "234172548789",
+            appId: "1:234172548789:web:7854225fe43c95bce4a0fc",
+            measurementId: "G-KWPCRVHJ3Q"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        let currentLinks = [];
+        let isAdminLoggedIn = false;
+
+        // เช็คสถานะการเข้าสู่ระบบ
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                isAdminLoggedIn = true;
+                document.getElementById('admin-auth-btn').innerHTML = '<i class="fa-solid fa-unlock mr-2 text-green-400"></i> LOGOUT';
+                document.getElementById('admin-auth-btn-mobile').innerHTML = '<i class="fa-solid fa-unlock mr-2 text-green-400"></i> LOGOUT';
+                document.getElementById('add-btn').classList.remove('hidden');
+                document.getElementById('add-btn-mobile').classList.remove('hidden');
+            } else {
+                isAdminLoggedIn = false;
+                document.getElementById('admin-auth-btn').innerHTML = '<i class="fa-solid fa-lock mr-2"></i> ADMIN LOGIN';
+                document.getElementById('admin-auth-btn-mobile').innerHTML = '<i class="fa-solid fa-lock mr-2"></i> ADMIN LOGIN';
+                document.getElementById('add-btn').classList.add('hidden');
+                document.getElementById('add-btn-mobile').classList.add('hidden');
+            }
+            if (currentLinks.length > 0) {
+                renderCategorizedLinks(currentLinks);
+            }
         });
 
-        // Mobile Menu Toggle
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchLinks();
+        });
+
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
             const icon = document.getElementById('hamburger-icon');
-
             menu.classList.toggle('open');
-
             if (menu.classList.contains('open')) {
                 icon.classList.remove('fa-bars');
                 icon.classList.add('fa-times');
@@ -348,70 +388,79 @@
             }
         }
 
-        // Fetch Data from Sheet
+        // ดึงข้อมูล Real-time
         function fetchLinks() {
             const loader = document.getElementById('loading-indicator');
             const contentArea = document.getElementById('content-area');
             const emptyState = document.getElementById('empty-state');
 
             loader.classList.remove('hidden');
-            contentArea.innerHTML = ''; // Clear current
             emptyState.classList.add('hidden');
 
-            fetch(apiUrl)
-                .then(response => response.json())
-                .then(data => {
-                    loader.classList.add('hidden');
-                    if (data.length === 0) {
-                        emptyState.classList.remove('hidden');
-                    } else {
-                        renderCategorizedLinks(data);
-                    }
-                })
-                .catch(error => {
-                    loader.classList.add('hidden');
-                    console.error('Error connecting to database:', error);
-                    emptyState.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-6xl text-red-500 mb-4"></i><p class="text-red-400">CONNECTION ERROR</p>`;
+            onSnapshot(collection(db, "links"), (snapshot) => {
+                loader.classList.add('hidden');
+                contentArea.innerHTML = '';
+
+                if (snapshot.empty) {
                     emptyState.classList.remove('hidden');
-                });
+                    currentLinks = [];
+                } else {
+                    emptyState.classList.add('hidden');
+                    const links = [];
+                    snapshot.forEach((doc) => {
+                        links.push({ id: doc.id, ...doc.data() });
+                    });
+
+                    links.sort((a, b) => {
+                        const timeA = a.createdAt ? a.createdAt.toMillis() : 0;
+                        const timeB = b.createdAt ? b.createdAt.toMillis() : 0;
+                        return timeB - timeA;
+                    });
+
+                    currentLinks = links;
+                    renderCategorizedLinks(currentLinks);
+                }
+            }, (error) => {
+                console.error('Error connecting to database:', error);
+                loader.classList.add('hidden');
+                emptyState.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-6xl text-red-500 mb-4"></i><p class="text-red-400">CONNECTION ERROR</p>`;
+                emptyState.classList.remove('hidden');
+            });
         }
 
-        // Render Links Categorized
+        // สร้างการ์ดและหมวดหมู่
         function renderCategorizedLinks(links) {
             const contentArea = document.getElementById('content-area');
+            contentArea.innerHTML = '';
 
-            // Define Categories Order and Styles
             const categories = [
-                { id: 'School Work', title: 'SCHOOL WORK', icon: 'fa-graduation-cap', colorClass: 'text-school', borderClass: 'border-school', hoverClass: 'hover-school' },
-                { id: 'My Work', title: 'MY WORK', icon: 'fa-briefcase', colorClass: 'text-work', borderClass: 'border-work', hoverClass: 'hover-work' },
-                { id: 'Dev Zone', title: 'DEV ZONE', icon: 'fa-code', colorClass: 'text-dev', borderClass: 'border-dev', hoverClass: 'hover-dev' }
+                { id: 'School Work', title: 'บทที่ 15 แม่เหล็กและไฟฟ้า', icon: 'picture/EM.png', colorClass: 'text-school', borderClass: 'border-school', hoverClass: 'hover-school' },
+                { id: 'My Work', title: 'บทที่ 16 ความร้อนและแก๊ส', icon: 'picture/thermal.png', colorClass: 'text-work', borderClass: 'border-work', hoverClass: 'hover-work' },
+                { id: 'Dev Zone', title: 'บทที่ 17 ของแข็งและของไหล', icon: 'picture/solid.png', colorClass: 'text-dev', borderClass: 'border-dev', hoverClass: 'hover-dev' }
             ];
 
             categories.forEach(cat => {
-                // Filter links for this category
-                // Default to 'My Work' if category is undefined (backward compatibility)
-                const catLinks = links.filter(link => {
-                    const c = link.category || 'My Work';
-                    return c === cat.id;
-                });
+                const catLinks = links.filter(link => (link.category || 'My Work') === cat.id);
 
                 if (catLinks.length > 0) {
                     const section = document.createElement('div');
                     section.className = "mb-10";
 
-                    // Section Header
+                    const isImageIcon = cat.icon.includes('.') || cat.icon.includes('/');
+                    const iconHtml = isImageIcon
+                        ? `<img src="${cat.icon}" alt="${cat.title}" class="w-7 h-7 object-contain" />`
+                        : `<i class="fa-solid ${cat.icon} text-2xl ${cat.colorClass}"></i>`;
+
                     section.innerHTML = `
                         <div class="flex items-center gap-3 mb-6 border-b border-gray-800 pb-2">
-                            <i class="fa-solid ${cat.icon} text-2xl ${cat.colorClass}"></i>
+                            ${iconHtml}
                             <h2 class="font-cyber text-xl md:text-2xl font-bold text-white tracking-widest">${cat.title}</h2>
                             <span class="text-xs text-gray-500 bg-[#111] px-2 py-1 rounded border border-gray-800">${catLinks.length} NODES</span>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 link-grid-${cat.id}">
-                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6"></div>
                     `;
 
                     contentArea.appendChild(section);
-                    // Better select directly from the element we just created
                     const gridContainer = section.lastElementChild;
 
                     catLinks.forEach(link => {
@@ -422,11 +471,25 @@
 
                         const icon = getIconForUrl(link.url);
 
+                        let adminActionsHtml = '';
+                        if (isAdminLoggedIn) {
+                            adminActionsHtml = `
+                                <div class="absolute right-3 bottom-3 flex gap-2 z-30">
+                                    <button onclick="event.preventDefault(); event.stopPropagation(); openEditModal('${link.id}')" class="bg-yellow-500/20 border border-yellow-500 text-yellow-400 hover:bg-yellow-500 hover:text-black w-7 h-7 rounded flex items-center justify-center transition-all" title="แก้ไข">
+                                        <i class="fa-solid fa-pen text-[10px]"></i>
+                                    </button>
+                                    <button onclick="event.preventDefault(); event.stopPropagation(); deleteLink('${link.id}')" class="bg-red-500/20 border border-red-500 text-red-400 hover:bg-red-500 hover:text-black w-7 h-7 rounded flex items-center justify-center transition-all" title="ลบ">
+                                        <i class="fa-solid fa-trash text-[10px]"></i>
+                                    </button>
+                                </div>
+                            `;
+                        }
+
                         card.innerHTML = `
                             <div class="absolute right-0 top-0 opacity-10 group-hover:opacity-20 transition-opacity">
                                 <i class="${icon} text-6xl transform rotate-12 -translate-y-2 translate-x-2 text-white"></i>
                             </div>
-                            <div class="relative z-10">
+                            <div class="relative z-10 ${isAdminLoggedIn ? 'pb-4' : ''}">
                                 <h3 class="text-lg md:text-xl font-bold text-white transition-colors truncate">${link.name}</h3>
                                 <p class="text-gray-400 text-xs mt-1 truncate font-mono opacity-70">${new URL(link.url).hostname}</p>
                                 <div class="mt-4 flex items-center text-xs text-gray-500 group-hover:text-white transition-colors">
@@ -434,6 +497,7 @@
                                     <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
                                 </div>
                             </div>
+                            ${adminActionsHtml}
                         `;
                         gridContainer.appendChild(card);
                     });
@@ -441,47 +505,116 @@
             });
         }
 
-        // Add New Link
-        function submitLink(e) {
+        // จัดการคลิกปุ่ม Admin Login / Logout
+        function handleAdminAuthClick() {
+            if (isAdminLoggedIn) {
+                if (confirm('ต้องการออกจากระบบ Admin หรือไม่?')) {
+                    signOut(auth).catch(err => console.error(err));
+                }
+            } else {
+                document.getElementById('login-modal').classList.remove('hidden');
+            }
+        }
+
+        // ฟังก์ชัน Login
+        async function loginAdmin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const btn = document.getElementById('btn-login');
+            const originalText = btn.innerHTML;
+
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> DECRYPTING...';
+            btn.disabled = true;
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                document.getElementById('login-form').reset();
+                closeModal('login-modal');
+            } catch (error) {
+                console.error('Login Error', error);
+                alert('Access Denied: อีเมลหรือรหัสผ่านไม่ถูกต้อง');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        // เพิ่มหรืออัปเดตข้อมูล
+        async function submitLink(e) {
             e.preventDefault();
 
+            const id = document.getElementById('web-id').value;
             const category = document.getElementById('web-category').value;
             const name = document.getElementById('web-name').value;
             const url = document.getElementById('web-url').value;
             const btn = document.getElementById('btn-save');
             const originalText = btn.innerHTML;
 
-            // UI Loading
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> PROCESSING...';
             btn.disabled = true;
 
-            // Send Post Request with Category
-            fetch(apiUrl, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: {
-                    'Content-Type': 'text/plain;charset=utf-8',
-                },
-                body: JSON.stringify({ name: name, url: url, category: category })
-            })
-                .then(() => {
-                    alert('Success: Data Injected!');
-                    document.getElementById('add-form').reset();
-                    closeModal('add-modal');
-                    fetchLinks(); // Refresh
-                })
-                .catch(err => {
-                    console.error(err);
-                    alert('Injection Failed. Check console.');
-                })
-                .finally(() => {
-                    btn.innerHTML = originalText;
-                    btn.disabled = false;
-                });
+            try {
+                if (id) {
+                    await updateDoc(doc(db, "links", id), {
+                        name: name,
+                        url: url,
+                        category: category
+                    });
+                } else {
+                    await addDoc(collection(db, "links"), {
+                        name: name,
+                        url: url,
+                        category: category,
+                        createdAt: serverTimestamp()
+                    });
+                }
+                document.getElementById('add-form').reset();
+                closeModal('add-modal');
+            } catch (err) {
+                console.error(err);
+                alert('Operation Failed. Please check database permissions.');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
         }
 
-        // Utilities
-        function openAddModal() { document.getElementById('add-modal').classList.remove('hidden'); }
+        // เปิด Modal แบบมีข้อมูลเดิมสำหรับ Edit
+        function openEditModal(id) {
+            const link = currentLinks.find(l => l.id === id);
+            if (!link) return;
+
+            document.getElementById('web-id').value = link.id;
+            document.getElementById('web-category').value = link.category || 'My Work';
+            document.getElementById('web-name').value = link.name;
+            document.getElementById('web-url').value = link.url;
+
+            document.getElementById('modal-title').innerText = 'EDIT NODE';
+            document.getElementById('btn-save').innerHTML = '<i class="fa-solid fa-save mr-2"></i> UPDATE DATA';
+            document.getElementById('add-modal').classList.remove('hidden');
+        }
+
+        // ลบข้อมูล
+        async function deleteLink(id) {
+            if (confirm('ยืนยันการลบลิงก์นี้ออกจากระบบ?')) {
+                try {
+                    await deleteDoc(doc(db, "links", id));
+                } catch (err) {
+                    console.error(err);
+                    alert('Delete Failed.');
+                }
+            }
+        }
+
+        // Utils
+        function openAddModal() {
+            document.getElementById('web-id').value = '';
+            document.getElementById('add-form').reset();
+            document.getElementById('modal-title').innerText = 'ADD NEW NODE';
+            document.getElementById('btn-save').innerHTML = '<i class="fa-solid fa-save mr-2"></i> INJECT DATA';
+            document.getElementById('add-modal').classList.remove('hidden');
+        }
         function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
         function getIconForUrl(urlString) {
@@ -497,44 +630,23 @@
                 if (domain.includes('netflix')) return 'fa-solid fa-film';
                 if (domain.includes('stackoverflow')) return 'fa-brands fa-stack-overflow';
                 return 'fa-solid fa-globe';
-            } catch (e) {
-                return 'fa-solid fa-link';
-            }
+            } catch (e) { return 'fa-solid fa-link'; }
         }
 
         window.onclick = function (event) {
             if (event.target.id === 'add-modal') closeModal('add-modal');
+            if (event.target.id === 'login-modal') closeModal('login-modal');
         }
 
-        // === NEW: Price Fetching Logic ===
-        async function fetchBitkubPrice() {
-            const btcElement = document.getElementById('btc-price');
-            try {
-                // Fetch from Bitkub Public API
-                const response = await fetch('https://api.bitkub.com/api/market/ticker?sym=THB_BTC');
-                const data = await response.json();
-
-                // Get Last Price
-                const price = data.THB_BTC.last;
-
-                // Format with commas
-                btcElement.innerText = "฿" + price.toLocaleString('en-US');
-
-                // Remove pulse animation after first load to look cleaner
-                btcElement.classList.remove('animate-pulse');
-
-            } catch (error) {
-                console.error('Error fetching Bitkub:', error);
-                // Keep old value or show error if preferred, avoiding flicker
-                if (btcElement.innerText === 'LOADING...') {
-                    btcElement.innerText = "OFFLINE";
-                    btcElement.style.color = "#ff3333";
-                }
-            }
-        }
-
-        // Auto-refresh every 10 seconds
-        setInterval(fetchBitkubPrice, 10000);
+        // ทำให้ฟังก์ชันใน module ใช้งานใน HTML tags ได้
+        window.submitLink = submitLink;
+        window.toggleMobileMenu = toggleMobileMenu;
+        window.openAddModal = openAddModal;
+        window.closeModal = closeModal;
+        window.handleAdminAuthClick = handleAdminAuthClick;
+        window.loginAdmin = loginAdmin;
+        window.openEditModal = openEditModal;
+        window.deleteLink = deleteLink;
     </script>
 </body>
 
