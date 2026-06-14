@@ -52,9 +52,9 @@ firebase/
 
 ---
 
-# Chapter 15 (Completed)
+# Chapter 15 : แม่เหล็กและไฟฟ้า (Completed)
 
-## WEB-15-01
+## WEB-15-01 : part1.html
 
 ```text
 15.1 สนามแม่เหล็ก
@@ -62,16 +62,16 @@ firebase/
 15.3 โมเมนต์ของแรงคู่ควบ
 ```
 
-## WEB-15-02
+## WEB-15-02 : part2.html
 
 ```text
-15.4 กระแสไฟฟ้าเหนี่ยวนำาและอีเอ็มเอฟเหนี่ยวนำา
+15.4 กระแสไฟฟ้าเหนี่ยวนำและอีเอ็มเอฟเหนี่ยวนำ
 15.5 ไฟฟ้ากระแสสลับ
 ```
 
 Status
 
-* Completed
+* Completed ✅ (part1.html & part2.html)
 
 ---
 

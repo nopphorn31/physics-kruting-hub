@@ -188,6 +188,19 @@
             background-color: #0a0a0a;
             color: white;
         }
+
+        /* iOS Safe Area Support */
+        header {
+            padding-top: calc(1rem + env(safe-area-inset-top, 0px)) !important;
+        }
+        @media (min-width: 768px) {
+            header {
+                padding-top: 1.5rem !important;
+            }
+        }
+        footer {
+            padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)) !important;
+        }
     </style>
 </head>
 
@@ -220,24 +233,23 @@
             class="md:hidden text-[#00f3ff] text-2xl px-2 focus:outline-none hover:text-white transition-colors">
             <i id="hamburger-icon" class="fa-solid fa-bars"></i>
         </button>
-    </header>
 
-
-    <div id="mobile-menu" class="w-full bg-[#111] border-b border-[#00f3ff]/30 md:hidden z-10 absolute top-[70px]">
-        <div class="p-4 flex flex-col gap-3">
-            <button id="admin-auth-btn-mobile" onclick="handleAdminAuthClick(); toggleMobileMenu()"
-                class="w-full cyber-btn px-4 py-3 rounded text-sm font-bold flex items-center justify-center border-gray-600 text-gray-400">
-                <i class="fa-solid fa-lock mr-2"></i> ADMIN LOGIN
-            </button>
-            <button id="add-btn-mobile" onclick="openAddModal(); toggleMobileMenu()"
-                class="w-full cyber-btn luxury-btn px-4 py-3 rounded text-sm font-bold flex items-center justify-center hidden">
-                <i class="fa-solid fa-plus mr-2"></i> ADD NEW LINK
-            </button>
-            <div class="text-center text-[10px] text-gray-500 font-cyber mt-2">
-                SYSTEM STATUS: <span class="text-green-500">ONLINE</span>
+        <div id="mobile-menu" class="w-full bg-[#111] border-b border-[#00f3ff]/30 md:hidden z-10 absolute top-full left-0">
+            <div class="p-4 flex flex-col gap-3">
+                <button id="admin-auth-btn-mobile" onclick="handleAdminAuthClick(); toggleMobileMenu()"
+                    class="w-full cyber-btn px-4 py-3 rounded text-sm font-bold flex items-center justify-center border-gray-600 text-gray-400">
+                    <i class="fa-solid fa-lock mr-2"></i> ADMIN LOGIN
+                </button>
+                <button id="add-btn-mobile" onclick="openAddModal(); toggleMobileMenu()"
+                    class="w-full cyber-btn luxury-btn px-4 py-3 rounded text-sm font-bold flex items-center justify-center hidden">
+                    <i class="fa-solid fa-plus mr-2"></i> ADD NEW LINK
+                </button>
+                <div class="text-center text-[10px] text-gray-500 font-cyber mt-2">
+                    SYSTEM STATUS: <span class="text-green-500">ONLINE</span>
+                </div>
             </div>
         </div>
-    </div>
+    </header>
 
     <main class="w-full max-w-6xl p-4 md:p-6 z-10 flex-grow">
 
@@ -261,85 +273,99 @@
     </footer>
 
     <div id="login-modal"
-        class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div
-            class="glass-panel w-full max-w-md p-6 md:p-8 rounded-xl relative border border-[#00f3ff]/30 shadow-[0_0_30px_rgba(0,243,255,0.1)]">
-            <div class="flex justify-between items-center mb-6 border-b border-[#00f3ff]/30 pb-2">
-                <h2 class="font-cyber text-xl md:text-2xl text-[#00f3ff] glow-text-blue">ADMIN ACCESS</h2>
-                <button onclick="closeModal('login-modal')" class="text-gray-500 hover:text-white">
-                    <i class="fa-solid fa-times text-xl"></i>
-                </button>
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden overflow-y-auto">
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div
+                class="glass-panel w-full max-w-md p-6 md:p-8 rounded-xl relative border border-[#00f3ff]/30 shadow-[0_0_30px_rgba(0,243,255,0.1)]">
+                <div class="flex justify-between items-center mb-6 border-b border-[#00f3ff]/30 pb-2">
+                    <h2 class="font-cyber text-xl md:text-2xl text-[#00f3ff] glow-text-blue">ADMIN ACCESS</h2>
+                    <button onclick="closeModal('login-modal')" class="text-gray-500 hover:text-white">
+                        <i class="fa-solid fa-times text-xl"></i>
+                    </button>
+                </div>
+                <form id="login-form" onsubmit="loginAdmin(event)">
+                    <div class="mb-4">
+                        <label class="block text-xs text-[#ffd700] mb-1 uppercase tracking-wider">Admin Username</label>
+                        <input type="text" id="login-email" required placeholder="Username"
+                            class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 rounded focus:border-[#00f3ff] focus:outline-none transition-all">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-xs text-[#ffd700] mb-1 uppercase tracking-wider">Password</label>
+                        <input type="password" id="login-password" required placeholder="••••••••"
+                            class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 rounded focus:border-[#00f3ff] focus:outline-none transition-all">
+                    </div>
+                    <button type="submit" id="btn-login"
+                        class="bg-[#00f3ff]/20 border border-[#00f3ff] text-[#00f3ff] px-6 py-3 rounded hover:bg-[#00f3ff] hover:text-black transition-all font-bold tracking-wider w-full">
+                        <i class="fa-solid fa-key mr-2"></i> DECRYPT & ENTER
+                    </button>
+                </form>
             </div>
-            <form id="login-form" onsubmit="loginAdmin(event)">
-                <div class="mb-4">
-                    <label class="block text-xs text-[#ffd700] mb-1 uppercase tracking-wider">Admin Username</label>
-                    <input type="text" id="login-email" required placeholder="Username"
-                        class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 rounded focus:border-[#00f3ff] focus:outline-none transition-all">
-                </div>
-                <div class="mb-6">
-                    <label class="block text-xs text-[#ffd700] mb-1 uppercase tracking-wider">Password</label>
-                    <input type="password" id="login-password" required placeholder="••••••••"
-                        class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 rounded focus:border-[#00f3ff] focus:outline-none transition-all">
-                </div>
-                <button type="submit" id="btn-login"
-                    class="bg-[#00f3ff]/20 border border-[#00f3ff] text-[#00f3ff] px-6 py-3 rounded hover:bg-[#00f3ff] hover:text-black transition-all font-bold tracking-wider w-full">
-                    <i class="fa-solid fa-key mr-2"></i> DECRYPT & ENTER
-                </button>
-            </form>
         </div>
     </div>
 
     <div id="add-modal"
-        class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div
-            class="glass-panel w-full max-w-md p-6 md:p-8 rounded-xl relative border border-[#ff00ff]/30 shadow-[0_0_30px_rgba(255,0,255,0.1)]">
-            <div class="flex justify-between items-center mb-6 border-b border-[#ff00ff]/30 pb-2">
-                <h2 id="modal-title" class="font-cyber text-xl md:text-2xl text-[#ff00ff]">ADD NEW NODE</h2>
-                <button onclick="closeModal('add-modal')" class="text-gray-500 hover:text-white">
-                    <i class="fa-solid fa-times text-xl"></i>
-                </button>
-            </div>
-
-            <form id="add-form" onsubmit="submitLink(event)">
-                <input type="hidden" id="web-id">
-
-                <div class="mb-4">
-                    <label class="block text-xs text-[#00f3ff] mb-1 uppercase tracking-wider">Category
-                        (หมวดหมู่)</label>
-                    <select id="web-category" required
-                        class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 rounded focus:border-[#ff00ff] focus:outline-none focus:shadow-[0_0_10px_rgba(255,0,255,0.3)] transition-all appearance-none cursor-pointer">
-                        <option value="School Work">บทที่ 15 แม่เหล็กและไฟฟ้า</option>
-                        <option value="My Work">บทที่ 16 ความร้อนและแก๊ส</option>
-                        <option value="Dev Zone">บทที่ 17 ของแข็งและของไหล</option>
-                    </select>
-                </div>
-
-                <div class="mb-4">
-                    <label class="block text-xs text-[#00f3ff] mb-1 uppercase tracking-wider">Order (ลำดับการแสดงผล)</label>
-                    <input type="number" id="web-order" placeholder="Ex. 1" min="0"
-                        class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 rounded focus:border-[#ff00ff] focus:outline-none focus:shadow-[0_0_10px_rgba(255,0,255,0.3)] transition-all">
-                </div>
-
-                <div class="mb-4">
-                    <label class="block text-xs text-[#00f3ff] mb-1 uppercase tracking-wider">Web Name</label>
-                    <input type="text" id="web-name" required placeholder="Ex. Youtube"
-                        class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 rounded focus:border-[#ff00ff] focus:outline-none focus:shadow-[0_0_10px_rgba(255,0,255,0.3)] transition-all">
-                </div>
-                <div class="mb-6">
-                    <label class="block text-xs text-[#00f3ff] mb-1 uppercase tracking-wider">URL Destination</label>
-                    <input type="url" id="web-url" required placeholder="https://..."
-                        class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 rounded focus:border-[#ff00ff] focus:outline-none focus:shadow-[0_0_10px_rgba(255,0,255,0.3)] transition-all">
-                </div>
-
-                <div class="flex justify-end gap-3">
-                    <button type="button" onclick="closeModal('add-modal')"
-                        class="px-4 py-2 text-gray-400 hover:text-white transition-colors">CANCEL</button>
-                    <button type="submit" id="btn-save"
-                        class="bg-[#ff00ff]/20 border border-[#ff00ff] text-[#ff00ff] px-6 py-2 rounded hover:bg-[#ff00ff] hover:text-black transition-all font-bold tracking-wider w-full md:w-auto">
-                        <i class="fa-solid fa-save mr-2"></i> INJECT DATA
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden overflow-y-auto">
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div
+                class="glass-panel w-full max-w-md p-6 md:p-8 rounded-xl relative border border-[#ff00ff]/30 shadow-[0_0_30px_rgba(255,0,255,0.1)]">
+                <div class="flex justify-between items-center mb-6 border-b border-[#ff00ff]/30 pb-2">
+                    <h2 id="modal-title" class="font-cyber text-xl md:text-2xl text-[#ff00ff]">ADD NEW NODE</h2>
+                    <button onclick="closeModal('add-modal')" class="text-gray-500 hover:text-white">
+                        <i class="fa-solid fa-times text-xl"></i>
                     </button>
                 </div>
-            </form>
+
+                <form id="add-form" onsubmit="submitLink(event)">
+                    <input type="hidden" id="web-id">
+
+                    <div class="mb-4">
+                        <label class="block text-xs text-[#00f3ff] mb-1 uppercase tracking-wider">Category (หมวดหมู่)</label>
+                        <div class="relative">
+                            <select id="web-category" required
+                                class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 pr-10 rounded focus:border-[#ff00ff] focus:outline-none focus:shadow-[0_0_10px_rgba(255,0,255,0.3)] transition-all appearance-none cursor-pointer">
+                                <option value="School Work">บทที่ 15 แม่เหล็กและไฟฟ้า</option>
+                                <option value="My Work">บทที่ 16 ความร้อนและแก๊ส</option>
+                                <option value="Dev Zone">บทที่ 17 ของแข็งและของไหล</option>
+                            </select>
+                            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-500">
+                                <i class="fa-solid fa-chevron-down text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-xs text-[#00f3ff] mb-1 uppercase tracking-wider">Order (ลำดับการแสดงผล)</label>
+                        <input type="number" id="web-order" placeholder="Ex. 1" min="0"
+                            class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 rounded focus:border-[#ff00ff] focus:outline-none focus:shadow-[0_0_10px_rgba(255,0,255,0.3)] transition-all">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-xs text-[#00f3ff] mb-1 uppercase tracking-wider">Web Name</label>
+                        <input type="text" id="web-name" required placeholder="Ex. Youtube"
+                            class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 rounded focus:border-[#ff00ff] focus:outline-none focus:shadow-[0_0_10px_rgba(255,0,255,0.3)] transition-all">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-xs text-[#00f3ff] mb-1 uppercase tracking-wider">URL Destination</label>
+                        <input type="url" id="web-url" required placeholder="https://..."
+                            class="w-full bg-[#0a0a0a] border border-gray-700 text-white p-3 rounded focus:border-[#ff00ff] focus:outline-none focus:shadow-[0_0_10px_rgba(255,0,255,0.3)] transition-all">
+                    </div>
+
+                    <div class="mb-6 flex items-center gap-3">
+                        <input type="checkbox" id="web-visible" checked
+                            class="w-5 h-5 bg-[#0a0a0a] border border-gray-700 rounded text-[#ff00ff] focus:ring-[#ff00ff] focus:ring-opacity-25 accent-[#ff00ff] cursor-pointer">
+                        <label for="web-visible" class="text-sm text-[#00f3ff] cursor-pointer select-none">แสดงผลสาธารณะ (Visible to Public)</label>
+                    </div>
+
+                    <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 mt-6">
+                        <button type="button" onclick="closeModal('add-modal')"
+                            class="px-4 py-3 sm:py-2 text-gray-400 hover:text-white transition-colors border border-gray-800 rounded sm:border-none hover:bg-white/5 sm:hover:bg-transparent text-center font-bold sm:font-normal">CANCEL</button>
+                        <button type="submit" id="btn-save"
+                            class="bg-[#ff00ff]/20 border border-[#ff00ff] text-[#ff00ff] px-6 py-3 sm:py-2 rounded hover:bg-[#ff00ff] hover:text-black transition-all font-bold tracking-wider w-full sm:w-auto">
+                            <i class="fa-solid fa-save mr-2"></i> INJECT DATA
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
@@ -460,7 +486,11 @@
             ];
 
             categories.forEach(cat => {
-                const catLinks = links.filter(link => (link.category || 'My Work') === cat.id);
+                let catLinks = links.filter(link => (link.category || 'My Work') === cat.id);
+
+                if (!isAdminLoggedIn) {
+                    catLinks = catLinks.filter(link => link.visible !== false);
+                }
 
                 if (catLinks.length > 0) {
                     const section = document.createElement('div');
@@ -484,12 +514,20 @@
                     const gridContainer = section.lastElementChild;
 
                     catLinks.forEach(link => {
-                        const card = document.createElement('a');
-                        card.href = link.url;
-                        card.target = "_blank";
-                        card.className = `link-card block p-6 rounded-r-xl relative group overflow-hidden decoration-none touch-manipulation active:scale-[0.98] transition-all border-l-4 ${cat.borderClass} ${cat.hoverClass}`;
+                        const isVisible = link.visible !== false;
+                        const card = document.createElement('div');
+                        card.className = `link-card flex flex-col justify-between rounded-r-xl relative group overflow-hidden transition-all border-l-4 ${cat.borderClass} ${cat.hoverClass} ${!isVisible ? 'opacity-40 border-dashed border-r border-t border-b border-gray-600 bg-gray-950/40' : ''}`;
 
                         const icon = getIconForUrl(link.url);
+
+                        let hiddenBadge = '';
+                        if (!isVisible) {
+                            hiddenBadge = `
+                                <div class="absolute top-2 right-2 bg-red-500/20 border border-red-500/50 text-red-400 text-[9px] px-1.5 py-0.5 rounded font-cyber tracking-wider z-20">
+                                    <i class="fa-solid fa-eye-slash mr-1"></i> HIDDEN
+                                </div>
+                            `;
+                        }
 
                         let adminActionsHtml = '';
                         if (isAdminLoggedIn) {
@@ -498,39 +536,55 @@
                             const isLast = linkIndex === catLinks.length - 1;
 
                             adminActionsHtml = `
-                                <div class="absolute right-3 bottom-3 flex gap-1.5 z-30">
+                                <div class="px-6 pb-4 pt-2 flex items-center justify-end gap-2 border-t border-white/5 bg-black/10 relative z-20">
+                                    <button onclick="event.preventDefault(); event.stopPropagation(); toggleVisibility('${link.id}', ${isVisible})" 
+                                        class="${isVisible ? 'bg-green-500/15 border border-green-500/40 text-green-400 hover:bg-green-500 hover:text-black' : 'bg-gray-500/15 border border-gray-500/40 text-gray-400 hover:bg-gray-500 hover:text-black'} w-9 h-9 rounded-lg flex items-center justify-center transition-all touch-manipulation cursor-pointer" 
+                                        title="${isVisible ? 'ปิดการแสดงผล (ซ่อน)' : 'เปิดการแสดงผล (แสดง)'}">
+                                        <i class="fa-solid ${isVisible ? 'fa-eye' : 'fa-eye-slash'} text-sm"></i>
+                                    </button>
                                     ${!isFirst ? `
-                                        <button onclick="event.preventDefault(); event.stopPropagation(); moveLink('${link.id}', 'up')" class="bg-blue-500/20 border border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-black w-7 h-7 rounded flex items-center justify-center transition-all" title="ย้ายขึ้น (ก่อนหน้า)">
-                                            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                                        <button onclick="event.preventDefault(); event.stopPropagation(); moveLink('${link.id}', 'up')" 
+                                            class="bg-blue-500/15 border border-blue-500/40 text-blue-400 hover:bg-blue-500 hover:text-black w-9 h-9 rounded-lg flex items-center justify-center transition-all touch-manipulation cursor-pointer" 
+                                            title="ย้ายขึ้น (ก่อนหน้า)">
+                                            <i class="fa-solid fa-chevron-left text-sm"></i>
                                         </button>
                                     ` : ''}
                                     ${!isLast ? `
-                                        <button onclick="event.preventDefault(); event.stopPropagation(); moveLink('${link.id}', 'down')" class="bg-blue-500/20 border border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-black w-7 h-7 rounded flex items-center justify-center transition-all" title="ย้ายลง (ถัดไป)">
-                                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                        <button onclick="event.preventDefault(); event.stopPropagation(); moveLink('${link.id}', 'down')" 
+                                            class="bg-blue-500/15 border border-blue-500/40 text-blue-400 hover:bg-blue-500 hover:text-black w-9 h-9 rounded-lg flex items-center justify-center transition-all touch-manipulation cursor-pointer" 
+                                            title="ย้ายลง (ถัดไป)">
+                                            <i class="fa-solid fa-chevron-right text-sm"></i>
                                         </button>
                                     ` : ''}
-                                    <button onclick="event.preventDefault(); event.stopPropagation(); openEditModal('${link.id}')" class="bg-yellow-500/20 border border-yellow-500 text-yellow-400 hover:bg-yellow-500 hover:text-black w-7 h-7 rounded flex items-center justify-center transition-all" title="แก้ไข">
-                                        <i class="fa-solid fa-pen text-[10px]"></i>
+                                    <button onclick="event.preventDefault(); event.stopPropagation(); openEditModal('${link.id}')" 
+                                        class="bg-yellow-500/15 border border-yellow-500/40 text-yellow-400 hover:bg-yellow-500 hover:text-black w-9 h-9 rounded-lg flex items-center justify-center transition-all touch-manipulation cursor-pointer" 
+                                        title="แก้ไข">
+                                        <i class="fa-solid fa-pen text-sm"></i>
                                     </button>
-                                    <button onclick="event.preventDefault(); event.stopPropagation(); deleteLink('${link.id}')" class="bg-red-500/20 border border-red-500 text-red-400 hover:bg-red-500 hover:text-black w-7 h-7 rounded flex items-center justify-center transition-all" title="ลบ">
-                                        <i class="fa-solid fa-trash text-[10px]"></i>
+                                    <button onclick="event.preventDefault(); event.stopPropagation(); deleteLink('${link.id}')" 
+                                        class="bg-red-500/15 border border-red-500/40 text-red-400 hover:bg-red-500 hover:text-black w-9 h-9 rounded-lg flex items-center justify-center transition-all touch-manipulation cursor-pointer" 
+                                        title="ลบ">
+                                        <i class="fa-solid fa-trash text-sm"></i>
                                     </button>
                                 </div>
                             `;
                         }
 
                         card.innerHTML = `
-                            <div class="absolute right-0 top-0 opacity-10 group-hover:opacity-20 transition-opacity">
-                                <i class="${icon} text-6xl transform rotate-12 -translate-y-2 translate-x-2 text-white"></i>
-                            </div>
-                            <div class="relative z-10 ${isAdminLoggedIn ? 'pb-4' : ''}">
-                                <h3 class="text-lg md:text-xl font-bold text-white transition-colors truncate">${link.name}</h3>
-                                <p class="text-gray-400 text-xs mt-1 truncate font-mono opacity-70">${new URL(link.url).hostname}</p>
-                                <div class="mt-4 flex items-center text-xs text-gray-500 group-hover:text-white transition-colors">
-                                    <span class="${cat.colorClass}">ACCESS</span>
-                                    <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                            <a href="${link.url}" target="_blank" class="block p-6 flex-grow decoration-none touch-manipulation active:scale-[0.98] transition-all">
+                                ${hiddenBadge}
+                                <div class="absolute right-0 top-0 opacity-10 group-hover:opacity-20 transition-opacity pointer-events-none">
+                                    <i class="${icon} text-6xl transform rotate-12 -translate-y-2 translate-x-2 text-white"></i>
                                 </div>
-                            </div>
+                                <div class="relative z-10">
+                                    <h3 class="text-lg md:text-xl font-bold text-white transition-colors truncate pr-6">${link.name}</h3>
+                                    <p class="text-gray-400 text-xs mt-1 truncate font-mono opacity-70">${new URL(link.url).hostname}</p>
+                                    <div class="mt-4 flex items-center text-xs text-gray-500 group-hover:text-white transition-colors">
+                                        <span class="${cat.colorClass}">ACCESS</span>
+                                        <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                                    </div>
+                                </div>
+                            </a>
                             ${adminActionsHtml}
                         `;
                         gridContainer.appendChild(card);
@@ -598,13 +652,16 @@
                 parsedOrder = catLinks.length;
             }
 
+            const visible = document.getElementById('web-visible').checked;
+
             try {
                 if (id) {
                     await updateDoc(doc(db, "links", id), {
                         name: name,
                         url: url,
                         category: category,
-                        order: parsedOrder
+                        order: parsedOrder,
+                        visible: visible
                     });
                 } else {
                     await addDoc(collection(db, "links"), {
@@ -612,6 +669,7 @@
                         url: url,
                         category: category,
                         order: parsedOrder,
+                        visible: visible,
                         createdAt: serverTimestamp()
                     });
                 }
@@ -636,6 +694,7 @@
             document.getElementById('web-name').value = link.name;
             document.getElementById('web-url').value = link.url;
             document.getElementById('web-order').value = link.order !== undefined ? link.order : '';
+            document.getElementById('web-visible').checked = link.visible !== false;
 
             document.getElementById('modal-title').innerText = 'EDIT NODE';
             document.getElementById('btn-save').innerHTML = '<i class="fa-solid fa-save mr-2"></i> UPDATE DATA';
@@ -658,6 +717,7 @@
         function openAddModal() {
             document.getElementById('web-id').value = '';
             document.getElementById('add-form').reset();
+            document.getElementById('web-visible').checked = true;
             document.getElementById('modal-title').innerText = 'ADD NEW NODE';
             document.getElementById('btn-save').innerHTML = '<i class="fa-solid fa-save mr-2"></i> INJECT DATA';
             document.getElementById('add-modal').classList.remove('hidden');
@@ -724,6 +784,17 @@
             }
         }
 
+        async function toggleVisibility(id, currentVisibility) {
+            try {
+                await updateDoc(doc(db, "links", id), {
+                    visible: !currentVisibility
+                });
+            } catch (err) {
+                console.error('Error toggling visibility:', err);
+                alert('Failed to update visibility. Check Firebase permissions.');
+            }
+        }
+
         // ทำให้ฟังก์ชันใน module ใช้งานใน HTML tags ได้
         window.submitLink = submitLink;
         window.toggleMobileMenu = toggleMobileMenu;
@@ -734,6 +805,7 @@
         window.openEditModal = openEditModal;
         window.deleteLink = deleteLink;
         window.moveLink = moveLink;
+        window.toggleVisibility = toggleVisibility;
 
         // Register Service Worker for PWA
         if ('serviceWorker' in navigator) {
